@@ -1,0 +1,30 @@
+﻿
+<h3 class="text-center p-1">CREA UN NUEVO DEPARTAMENTO</h3>
+
+<h4 class="text-center p-1">
+    <a asp-controller="Departamentos" asp-action="Index">Volver</a>
+</h4>
+
+<main class="align-content-center">
+    <form method="post">
+        <label class="form-label">NÚMERO: </label>
+        <input class="form-control" type="number" name="numero"/>
+
+        <label class="form-label">NOMBRE: </label>
+        <input class="form-control" type="text" name="nombre" />
+
+        <label class="form-label">LOCALIDAD: </label>
+        <input class="form-control" type="text" name="localidad" />
+
+        <div class="p-1">
+            <input type="submit" value="Insertar" class="btn btn-primary d-grid" />
+        </div>
+
+    </form>
+
+    @if(ViewBag.Mensaje!= null)
+    {
+        @ViewBag.Mensaje
+    }
+
+</main>

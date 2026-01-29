@@ -1,0 +1,46 @@
+﻿@model List<Departamento>
+
+    <h2 style="text-align:center">DEPARTAMENTOS</h2>
+
+    <main style="display:flex; justify-content:center">
+
+        <table class="table table-bordered table-danger">
+            <thead>
+                <tr>
+                    <th class="text-center">Nº DEPARTAMENTO</th>
+                    <th class="text-center">NOMBRE</th>
+                     <th class="text-center">LOCALIDAD</th>
+                     <th class="text-center">ACCIONES</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach(Departamento departamento in Model)
+            {
+                <tr>
+                    <td>@departamento.Numero</td>
+                    <td>@departamento.Nombre</td>
+                    <td>@departamento.Localidad</td>
+                    <td>
+                        <a class="btn btn-dark"
+                        asp-controller="Departamentos" asp-action="DetallesDepartamento"
+                        asp-route-id="@departamento.Numero">Detalles</a>
+
+                        <a class="btn btn-warning"
+                           asp-controller="Departamentos" asp-action="Editar"
+                           asp-route-id="@departamento.Numero">Editar</a>
+
+                        <a class="btn btn-danger"
+                           asp-controller="Departamentos" asp-action="Eliminar"
+                           asp-route-id="@departamento.Numero">Eliminar</a>
+
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+        </table>
+    </main>
+
+                    <div class="align-content-center">
+                        <a class="btn btn-outline-danger d-grid p-2" asp-controller="Departamentos" asp-action="Crear">Insertar un Nuevo Departamento</a>
+                    </div>
